@@ -4,55 +4,47 @@
       <h1 class="text-2xl font-bold text-gray-800 mb-2">🎮 Diário de Games</h1>
       <p class="text-sm text-gray-500 mb-6">Status da conexão com o Backend</p>
 
-      <div v-if="loading" class="text-blue-500 font-medium">
-        Tentando estabelecer contato com o servidor...
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <Card v-for="p in platforms" type="platform" :title="p.name" :color="p.color" :icon="p.icon" />
+        <Card :isButton="true" title="" color="" icon="plus"  @click="dialogVisible = true"/>
       </div>
 
-      <div v-else-if="errorMsg" class="text-red-500 font-medium bg-red-50 p-4 rounded-xl border border-red-200">
-        ⚠️ {{ errorMsg }}
-      </div>
-
-      <div v-else class="text-green-600 font-medium bg-green-50 p-4 rounded-xl border border-green-200">
-        <p class="mb-2">🔌 Conexão estabelecida com sucesso!</p>
-
-        <div v-if="platforms.length === 0" class="text-gray-500 text-xs mt-2">
-          Nenhuma plataforma cadastrada no banco ainda.
-        </div>
-
-        <ul v-else class="text-left text-gray-700 mt-3 list-disc list-inside">
-          <li v-for="plat in platforms" :key="plat.id" class="text-sm">
-            {{ plat.name }}
-          </li>
-        </ul>
-      </div>
     </div>
+    <Dialog :dialogVisible="dialogVisible" @close="dialogVisible = false" @create="handleSubmit"></Dialog>
   </div>
+
 </template>
 
-<script setup>
-import { onMounted, ref } from 'vue';
-import { platformService } from './platform.service';
+<script setup lang="ts">
+import { onMounted, ref, computed } from 'vue';
+import { usePlatformStore } from './platform.store';
+import Card from './components/card.vue'
+import Dialog from './components/dialog.vue'
 
 
-const loading = ref(true);
-const platforms = ref([]);
-const errors = ref('')
+const platformStore = usePlatformStore();
 
-const fetchPlatforms = (async () => {
-  loading.value = true;
-  try {
-    const platforms = await platformService.getAll();
-
-  } catch (err) {
-    console.error('Erro ao conectar no backend:', err);
-    errorMsg.value = 'Não foi possível conectar ao servidor. Verifique se o backend está rodando!';
-  } finally {
-    loading.value = false;
-  }
+const dialogVisible = ref(false);
+const platforms = computed({
+  get: () => platformStore.platforms,
+  set: (p) => platformStore.setPlatforms(p)
 });
 
+const handleSubmit = async (platform: any) => {
+  try {
+    const createdPlatform = await platformStore.addPlatform(platform);
+
+    if (!createdPlatform.id) return {};
+
+    dialogVisible.value = false;
+    platformStore.loadPlatforms();
+
+  } catch (err) {
+    console.error('Erro ao carregar plataformas na store:', err);
+  }
+}
 
 onMounted(async () => {
-  fetchPlatforms();
+  await platformStore.loadPlatforms();
 })
 </script>
