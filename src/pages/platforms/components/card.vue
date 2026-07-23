@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col justify-center w-20 rounded bg-sky-100">
+  <div class="flex flex-col justify-center w-20 rounded">
     <div v-if="!props.isButton">
       <div  class="rounded p-2" :style="{ backgroundColor: props.color }">
         <img src="/public/platformIcons/steam.svg" alt="">
@@ -7,7 +7,7 @@
       <span class="font-medium capitalize">{{ props.title }}</span>
     </div>
     <div v-else>
-      <h1 class="text-5xl font-bold">+</h1>
+      <el-icon size="40px" color="#ff0000"><Plus /></el-icon>
     </div>
   </div>
 </template>
@@ -20,5 +20,7 @@ const props = defineProps({
   title: String,
   icon: String,
   color: String
-})
+});
+
+
 </script>

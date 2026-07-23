@@ -5,3 +5,10 @@ body {
   background-color: #f3f4f6;
   font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
 }
+
+@theme {
+  --color-background: #0e0e10;
+  --color-header: #0c0b0d;
+  --color-card: #27272d;
+  --color-bermuda: #78dcca;
+}

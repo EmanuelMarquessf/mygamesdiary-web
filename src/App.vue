@@ -1,21 +1,21 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-gray-100">
-    <nav class="bg-white shadow-md">
+  <div class="min-h-screen flex flex-col bg-background">
+    <nav class="bg-header shadow-md">
       <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        <span class="text-xl font-bold text-gray-800 flex items-center gap-2">
+        <span class="text-xl font-bold text-gray-100 flex items-center gap-2">
           🕹️ Diário de Games
         </span>
         <div class="flex gap-4">
           <router-link
-            to="/"
-            class="text-gray-600 hover:text-blue-500 font-medium transition-colors"
+            to="/games"
+            class="text-gray-200 hover:text-blue-300 font-medium transition-colors"
             active-class="text-blue-600 font-bold"
           >
             Jogos
           </router-link>
           <router-link
             to="/platforms"
-            class="text-gray-600 hover:text-blue-500 font-medium transition-colors"
+            class="text-gray-200 hover:text-blue-300 font-medium transition-colors"
             active-class="text-blue-600 font-bold"
           >
             Plataformas
@@ -29,6 +29,16 @@
     </main>
   </div>
 </template>
+<script setup>
+import { usePlatformStore } from '../src/pages/platforms/platform.store.ts';
+import { onMounted } from "vue";
+
+const platformStore = usePlatformStore()
+
+onMounted(() => {
+  platformStore.loadPlatforms()
+})
+</script>
 
 <style scoped>
 /* Estilo simples para indicar visualmente em qual rota estamos */
