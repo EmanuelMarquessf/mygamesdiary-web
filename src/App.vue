@@ -31,12 +31,15 @@
 </template>
 <script setup>
 import { usePlatformStore } from '../src/pages/platforms/platform.store.ts';
+import { useGenreStore } from '../src/pages/genres/genre.store.ts';
 import { onMounted } from "vue";
 
 const platformStore = usePlatformStore()
+const genreStore = useGenreStore()
 
 onMounted(() => {
-  platformStore.loadPlatforms()
+  platformStore.loadPlatforms();
+  genreStore.loadGenres();
 })
 </script>
 

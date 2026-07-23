@@ -3,6 +3,7 @@ import { api } from '../../services/api';
 export interface Platform {
   id: string;
   name: string;
+  slug: string;
   icon: string;
   color: string
 }

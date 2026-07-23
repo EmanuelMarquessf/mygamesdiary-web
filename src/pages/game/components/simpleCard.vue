@@ -48,11 +48,11 @@
   </div>
 </template>
 
-<script setup>
+<script setup >
 import GenreTag from "./genreTag.vue"
 const props = defineProps({
   id: {
-    type: String,
+    type: [String, Number],
     required: true
   },
   title: {
@@ -60,16 +60,16 @@ const props = defineProps({
     required: true,
   },
   rating: {
-    type: String,
+    type: [String, Number],
     default: ''
   },
   metacritic: {
-    type: String,
+    type: [String, Number],
     default: ''
   },
   image: {
-    type: String,
-    required: true
+    type: [String, null],
+    default: ''
   },
   genres: {
     type: Array,

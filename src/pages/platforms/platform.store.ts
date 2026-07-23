@@ -6,6 +6,7 @@ export const usePlatformStore = defineStore('platform', () => {
   const platforms = ref<Platform[]>([]);
   const newPlatform = ref<Partial<Platform>>({
     name: '',
+    slug: '',
     icon: '',
     color: ''
   });

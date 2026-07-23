@@ -3,7 +3,13 @@ const BASE_URL = 'https://api.rawg.io/api';
 
 export const rawgService = {
   async getReleasedGames(quantity: Number) {
-    const response = await fetch(`${BASE_URL}/games?key=${API_KEY}&ordering=released&page_size=${quantity}`);
+    const todayDate = new Date();
+    const tenDaysAgoDate = new Date();
+    tenDaysAgoDate.setDate(todayDate.getDate() - 10);
+    const today = todayDate.toISOString().split('T')[0];
+    const startDate = tenDaysAgoDate.toISOString().split('T')[0];
+
+    const response = await fetch(`${BASE_URL}/games?key=${API_KEY}&ordering=-released&dates=${startDate},${today}&page_size=${quantity}`);
     const data = await response.json();
     return data.results || [];
   },
