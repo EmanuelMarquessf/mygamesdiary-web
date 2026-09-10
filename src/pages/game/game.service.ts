@@ -11,6 +11,7 @@ export interface Game {
   publisher?: string;
   releaseDate?: string;
   genres: string[]
+  platforms: string[]
   averagePlaytime?: number;
   metacriticScore?: number;
   createdAt: string;
@@ -19,14 +20,14 @@ export interface Game {
 
 export const gameService = {
   async getAll() {
-    const response = await api.get<Game[]>('/game');
+    const response = await api.get<Game[]>('/games');
     console.log(response)
     return response.data;
   },
 
   async create(gameData: Omit<Game, 'id'>) {
     console.log(gameData);
-    const response = await api.post('/game', gameData);
+    const response = await api.post('/games', gameData);
     console.log(response);
     return response.data;
   },

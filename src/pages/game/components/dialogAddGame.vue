@@ -1,6 +1,6 @@
 <template>
   <el-dialog v-model="props.dialogVisible" title="Adicionar novo jogo a biblioteca!" color="black"
-    :before-close="handleClose" @close="handleClose" width="800px">
+    :before-close="handleClose" @close="handleClose" width="1000px">
     <div class="flex flex-col gap-3">
       <el-input v-model="search" placeholder="Busca de jogos" clearable @keyup.enter="handleSearch">
         <template #append>
@@ -81,8 +81,8 @@
     <template #footer>
       <div class="dialog-footer">
         <el-button @click="handleClose()">Cancel</el-button>
-        <el-button type="primary">
-          Buscar
+        <el-button type="primary" @click="save">
+          Adicionar
         </el-button>
       </div>
     </template>
@@ -92,6 +92,7 @@
 <script setup>
 import { ref, defineProps, defineEmits, onMounted, computed } from "vue";
 import { rawgService } from "../../../services/rawg.service.ts"
+import { gameService } from "../game.service.ts";
 import { Search } from '@element-plus/icons-vue'
 import Card from '../components/card.vue'
 import SimpleCard from '../components/simpleCard.vue'
@@ -139,6 +140,8 @@ const initialFormState = () => ({
   averagePlaytime: '',
   genres: [],
   platforms: [],
+  metacriticScore: '',
+  backgroundImage: ''
 });
 
 const form = ref(initialFormState());
@@ -181,17 +184,22 @@ const handleSelect = async (id) => {
     return matchedPlatforms;
   }).map((platform) => platform.id);
 
+  console.log(gameData)
+  console.log(gameData.id)
+
   form.value = {
     rawgId: gameData.id,
     title: gameData.name,
     description: gameData.description_raw,
     image: gameData.background_image || '',
-    developer: gameData.developers.map((d)=> d.name),
-    publisher: gameData.publishers.map((p)=> p.name),
+    developer: gameData.developers.map((d)=> d.name).join(", "),
+    publisher: gameData.publishers.map((p)=> p.name).join(", "),
     releaseDate: gameData.released,
     averagePlaytime: gameData.playtime,
     genres: selectedGenreIds,
     platforms: selectedPlatformIds,
+    metacriticScore: gameData.metacritic,
+    backgroundImage: gameData.background_image_additional
   }
 };
 
@@ -214,6 +222,18 @@ const fetchReleasedGames = async () => {
     loading.value = false;
   }
 };
+
+const save = async () => {
+  try {
+    console.log(form.value);
+    const response = await gameService.create(form.value);
+    console.log(response);
+  } catch (error) {
+
+  } finally {
+
+  }
+}
 
 
 

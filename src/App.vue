@@ -32,14 +32,18 @@
 <script setup>
 import { usePlatformStore } from '../src/pages/platforms/platform.store.ts';
 import { useGenreStore } from '../src/pages/genres/genre.store.ts';
+import { useGameStore } from '../src/pages/game/game.store.ts';
 import { onMounted } from "vue";
+import { gameService } from './pages/game/game.service.ts';
 
-const platformStore = usePlatformStore()
-const genreStore = useGenreStore()
+const platformStore = usePlatformStore();
+const genreStore = useGenreStore();
+const gameStore = useGameStore();
 
 onMounted(() => {
   platformStore.loadPlatforms();
   genreStore.loadGenres();
+  gameStore.loadGames();
 })
 </script>
 
